@@ -1,0 +1,16 @@
+from langchain_huggingface import HuggingFaceEmbeddings
+from app.config.settings import settings
+
+
+class EmbeddingGenerator:
+
+    def __init__(self):
+
+        self.embeddings = HuggingFaceEmbeddings(
+            model_name=settings.EMBEDDING_MODEL,
+            model_kwargs={"device": "cpu"},
+            encode_kwargs={"normalize_embeddings": True},
+        )
+
+    def get_embeddings(self):
+        return self.embeddings
